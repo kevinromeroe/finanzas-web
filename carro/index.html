@@ -22,19 +22,19 @@
   .mast{padding:8px 0 18px;border-bottom:3px solid var(--oliva)}
   .mast h1{font:800 clamp(48px,12vw,104px)/0.85 Archivo;letter-spacing:-.02em;margin:0;text-transform:uppercase}
   .mast p{color:var(--mut);margin:8px 0 0;font:500 16px/1.3 Archivo}
-  /* Filtros */
   .filtros{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:5;border-bottom:1px solid var(--line);margin-bottom:18px}
   .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
   .grp .lab{font:600 11px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);width:84px;flex:none}
   .chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 13px;font:600 13px/1 Inter;cursor:pointer}
   .chip.on{background:var(--oliva);border-color:var(--oliva);color:#fff}
   .count{font:600 13px/1 Inter;color:var(--mut);margin:4px 2px 0}
-  /* Tarjetas */
   .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .veh{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-  .foto{background:linear-gradient(170deg,#f3f5f2,#e7eae4);border-bottom:1px solid var(--line);padding:14px 14px 8px;position:relative}
-  .foto .tipo{position:absolute;top:10px;right:10px;font:600 11px/1 Inter;letter-spacing:.06em;text-transform:uppercase;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--mut)}
-  .foto svg{display:block;width:100%;height:92px}
+  .foto{position:relative;height:170px;background:linear-gradient(170deg,#eef1ec,#e4e8e1);border-bottom:1px solid var(--line)}
+  .foto .silueta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px}
+  .foto .silueta svg{width:80%;height:80%}
+  .foto .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .foto .tipo{position:absolute;top:10px;right:10px;z-index:2;font:600 11px/1 Inter;letter-spacing:.06em;text-transform:uppercase;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--mut)}
   .cuerpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
   .mdl{font:700 19px/1.1 Archivo}
   .specs{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut);font-size:13.5px}
@@ -54,34 +54,34 @@
   <div class="count" id="count"></div>
   <div class="lista" id="lista"></div>
 
-  <footer>Imagen = silueta por tipo de carrocería (foto real por unidad, pendiente). Precios de oferta, no de cierre · Latin/Euro NCAP. · <b id="fecha"></b></footer>
+  <footer>Foto: referencia del modelo (no de la unidad exacta). Precios de oferta, no de cierre · Latin/Euro NCAP. · <b id="fecha"></b></footer>
 </div>
 
 <script async src="/gc.js"></script>
 <script>
 const DATA=[
-  {marca:"VW",modelo:"Polo",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:62000000,ncap:5,ciudad:"—"},
-  {marca:"Honda",modelo:"City",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:75900000,ncap:5,ciudad:"—"},
-  {marca:"VW",modelo:"Virtus",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:79990000,ncap:5,ciudad:"—"},
-  {marca:"Honda",modelo:"HR-V 1.8 LX",carr:"SUV",tipo:"Usado",anio:2016,km:90000,precio:60000000,ncap:5,ciudad:"Bogotá"},
-  {marca:"Honda",modelo:"HR-V 1.8 LX",carr:"SUV",tipo:"Usado",anio:2018,km:112000,precio:67500000,ncap:5,ciudad:"Envigado"},
-  {marca:"Honda",modelo:"CR-V",carr:"SUV",tipo:"Usado",anio:2015,km:124000,precio:77000000,ncap:null,ciudad:"Bogotá"},
-  {marca:"Mercedes",modelo:"A200",carr:"Automóvil",tipo:"Usado",anio:2015,km:60000,precio:46990000,ncap:5,ciudad:"Bogotá"},
-  {marca:"Mercedes",modelo:"CLA200",carr:"Automóvil",tipo:"Usado",anio:2014,km:125720,precio:46990000,ncap:5,ciudad:"Bogotá"},
-  {marca:"Mercedes",modelo:"A200",carr:"Automóvil",tipo:"Usado",anio:2017,km:51000,precio:66900000,ncap:5,ciudad:"—"},
-  {marca:"VW",modelo:"Virtus Comfortline",carr:"Automóvil",tipo:"Usado",anio:2019,km:81000,precio:50000000,ncap:5,ciudad:"Bogotá"},
-  {marca:"VW",modelo:"Virtus Comfortline",carr:"Automóvil",tipo:"Usado",anio:2019,km:36020,precio:60900000,ncap:5,ciudad:"Bogotá"},
-  {marca:"VW",modelo:"Polo Highline",carr:"Automóvil",tipo:"Usado",anio:2020,km:58513,precio:54900000,ncap:5,ciudad:"Bogotá"},
-  {marca:"Mazda",modelo:"2",carr:"Automóvil",tipo:"Usado",anio:2015,km:69860,precio:36000000,ncap:2,ciudad:"Bogotá"},
-  {marca:"Mazda",modelo:"2",carr:"Automóvil",tipo:"Usado",anio:2015,km:114000,precio:41000000,ncap:2,ciudad:"Bucaramanga"}
+  {marca:"VW",modelo:"Polo",img:"vw-polo",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:62000000,ncap:5,ciudad:"—"},
+  {marca:"Honda",modelo:"City",img:"honda-city",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:75900000,ncap:5,ciudad:"—"},
+  {marca:"VW",modelo:"Virtus",img:"vw-virtus",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:79990000,ncap:5,ciudad:"—"},
+  {marca:"Honda",modelo:"HR-V 1.8 LX",img:"honda-hrv",carr:"SUV",tipo:"Usado",anio:2016,km:90000,precio:60000000,ncap:5,ciudad:"Bogotá"},
+  {marca:"Honda",modelo:"HR-V 1.8 LX",img:"honda-hrv",carr:"SUV",tipo:"Usado",anio:2018,km:112000,precio:67500000,ncap:5,ciudad:"Envigado"},
+  {marca:"Honda",modelo:"CR-V",img:"honda-crv",carr:"SUV",tipo:"Usado",anio:2015,km:124000,precio:77000000,ncap:null,ciudad:"Bogotá"},
+  {marca:"Mercedes",modelo:"A200",img:"mb-a200",carr:"Automóvil",tipo:"Usado",anio:2015,km:60000,precio:46990000,ncap:5,ciudad:"Bogotá"},
+  {marca:"Mercedes",modelo:"CLA200",img:"mb-cla",carr:"Automóvil",tipo:"Usado",anio:2014,km:125720,precio:46990000,ncap:5,ciudad:"Bogotá"},
+  {marca:"Mercedes",modelo:"A200",img:"mb-a200",carr:"Automóvil",tipo:"Usado",anio:2017,km:51000,precio:66900000,ncap:5,ciudad:"—"},
+  {marca:"VW",modelo:"Virtus Comfortline",img:"vw-virtus",carr:"Automóvil",tipo:"Usado",anio:2019,km:81000,precio:50000000,ncap:5,ciudad:"Bogotá"},
+  {marca:"VW",modelo:"Virtus Comfortline",img:"vw-virtus",carr:"Automóvil",tipo:"Usado",anio:2019,km:36020,precio:60900000,ncap:5,ciudad:"Bogotá"},
+  {marca:"VW",modelo:"Polo Highline",img:"vw-polo",carr:"Automóvil",tipo:"Usado",anio:2020,km:58513,precio:54900000,ncap:5,ciudad:"Bogotá"},
+  {marca:"Mazda",modelo:"2",img:"mazda-2",carr:"Automóvil",tipo:"Usado",anio:2015,km:69860,precio:36000000,ncap:2,ciudad:"Bogotá"},
+  {marca:"Mazda",modelo:"2",img:"mazda-2",carr:"Automóvil",tipo:"Usado",anio:2015,km:114000,precio:41000000,ncap:2,ciudad:"Bucaramanga"}
 ];
 const mm=n=>"$ "+(n/1e6).toLocaleString("es-CO",{maximumFractionDigits:1})+" M";
 const color=n=>n>=5?"var(--verde)":(n>=3?"var(--ambar)":(n!=null?"var(--rojo)":"#9aa6ae"));
 const ncapT=n=>n!=null?n+"★ NCAP":"NCAP s/d";
-const suvSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#5E6B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 42 L16 24 Q18 19 26 19 L84 19 Q91 19 97 26 L110 40"/><path d="M6 42 H114"/><circle cx="34" cy="45" r="9" fill="#FDFDFC"/><circle cx="90" cy="45" r="9" fill="#FDFDFC"/></svg>';
-const autoSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#5E6B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42 L26 42 L40 25 Q44 21 52 21 L74 21 Q83 21 89 30 L112 42"/><path d="M4 42 H116"/><circle cx="36" cy="45" r="9" fill="#FDFDFC"/><circle cx="90" cy="45" r="9" fill="#FDFDFC"/></svg>';
+const suvSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#9aa6ae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 42 L16 24 Q18 19 26 19 L84 19 Q91 19 97 26 L110 40"/><path d="M6 42 H114"/><circle cx="34" cy="45" r="9"/><circle cx="90" cy="45" r="9"/></svg>';
+const autoSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#9aa6ae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42 L26 42 L40 25 Q44 21 52 21 L74 21 Q83 21 89 30 L112 42"/><path d="M4 42 H116"/><circle cx="36" cy="45" r="9"/><circle cx="90" cy="45" r="9"/></svg>';
 
-const F={tipo:"Todos",carr:"Todos",precio:"Todos",km:"Todos",ncap:"Todos"};
+const F={precio:"Todos",tipo:"Todos",carr:"Todos",km:"Todos",ncap:"Todos"};
 const GRUPOS=[
   ["precio","Precio",["Todos","< $40M","≥ $40M"]],
   ["tipo","Estado",["Todos","Nuevo","Usado"]],
@@ -112,7 +112,10 @@ function render(){
   document.getElementById("lista").innerHTML=rows.map(v=>{
     const cabe=v.tipo==="Nuevo"?v.precio<=80000000:(v.precio<=50000000&&v.km<=120000);
     return `<div class="veh">
-      <div class="foto"><span class="tipo">${v.tipo}</span>${v.carr==="SUV"?suvSVG:autoSVG}</div>
+      <div class="foto"><span class="tipo">${v.tipo}</span>
+        <div class="silueta">${v.carr==="SUV"?suvSVG:autoSVG}</div>
+        <img class="ph" src="img/${v.img}.jpg" alt="${v.marca} ${v.modelo}" loading="lazy" onerror="this.remove()">
+      </div>
       <div class="cuerpo">
         <div class="mdl">${v.marca} ${v.modelo}</div>
         <div class="specs"><span>${v.anio}</span><span>${v.tipo==="Nuevo"?"0 km":v.km.toLocaleString("es-CO")+" km"}</span><span>${v.carr}</span><span>${v.ciudad}</span></div>
