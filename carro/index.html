@@ -3,102 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carro · semáforo de compra</title>
+<title>Carro · lista</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#E9EBEE; --panel:#FDFDFC; --ink:#191D21; --mut:#616A72; --line:#D4D9DE;
-    --verde:#1E9E57; --ambar:#E0922A; --rojo:#D1483F;
+    --bg:#E9EBEE;--panel:#FDFDFC;--ink:#191D21;--mut:#616A72;--line:#D4D9DE;
+    --oliva:#5E6B2E;--verde:#1E9E57;--ambar:#E0922A;--rojo:#D1483F;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
   a{color:inherit}
-  nav.top{display:flex;gap:26px;align-items:center;padding:16px 0;font:600 13px/1 Inter;letter-spacing:.06em;text-transform:uppercase}
+  nav.top{display:flex;gap:26px;padding:16px 0;font:600 13px/1 Inter;letter-spacing:.06em;text-transform:uppercase}
   nav.top a{color:var(--mut);text-decoration:none}
-  nav.top a.on{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-  nav.top a:hover{color:var(--verde)}
-  /* Masthead */
-  .mast{padding:14px 0 20px;border-bottom:2px solid var(--ink)}
-  .mast h1{font:800 clamp(56px,14vw,128px)/0.84 Archivo;letter-spacing:-.02em;margin:0;text-transform:uppercase}
-  .mast p{font:500 clamp(16px,2.4vw,20px)/1.3 Archivo;color:var(--mut);margin:10px 0 0;max-width:34ch}
-  .params{display:flex;gap:28px;flex-wrap:wrap;margin-top:16px;font-size:13px}
-  .params div span{display:block;color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-  .params div b{font:700 18px/1.1 Archivo}
-  /* Veredicto */
-  .verdicts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0 8px}
-  .vd{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:4px;padding:16px 18px}
-  .vd.go{border-left-color:var(--verde)} .vd.stop{border-left-color:var(--rojo)}
-  .vd .lab{display:flex;align-items:center;gap:8px;font:700 12px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-  .light{width:12px;height:12px;border-radius:50%}
-  .vd.go .light{background:var(--verde);box-shadow:0 0 0 4px #1e9e5725}
-  .vd.stop .light{background:var(--rojo);box-shadow:0 0 0 4px #d1483f25}
-  .vd .car{font:800 24px/1.1 Archivo;margin:10px 0 4px}
-  .vd .figs{font:500 15px/1.4 Inter;color:var(--mut)}
-  .vd .figs b{color:var(--ink);font-weight:600}
-  /* Secciones */
-  h2{font:700 15px/1 Inter;letter-spacing:.02em;margin:40px 0 0;display:flex;justify-content:space-between;align-items:baseline}
-  h2 small{font-weight:500;color:var(--mut);letter-spacing:0}
-  .ln{height:2px;background:var(--ink);margin:8px 0 2px}
-  .row{display:grid;grid-template-columns:14px 1.6fr .5fr .8fr .9fr auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
-  .row .dot{width:12px;height:12px;border-radius:50%}
-  .row .mdl{font:700 16px/1.15 Archivo}
-  .row .mut{color:var(--mut)}
-  .row .pr{font:700 17px/1 Archivo;text-align:right}
-  .row .ncap{font:700 13px/1 Inter;text-align:right}
-  .row.fit{background:#1e9e570d;margin:0 -8px;padding:12px 8px;border-radius:4px}
-  .flag{font:700 11px/1 Inter;letter-spacing:.04em;color:var(--verde);white-space:nowrap}
-  .hd{grid-template-columns:14px 1.6fr .5fr .8fr .9fr auto;font:600 11px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:6px 2px;border:0}
-  .note{color:var(--mut);font-size:13px;margin:10px 2px 0;padding-left:14px;border-left:3px solid var(--ambar)}
-  .hero{margin:24px 0 2px}
-  .leg{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:12.5px;margin:6px 2px}
-  .sw{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
-  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:12px}
-  svg{max-width:100%;height:auto;display:block}
-  @media(max-width:640px){.verdicts{grid-template-columns:1fr}.row,.hd{grid-template-columns:12px 1.4fr auto;gap:8px}.row .yr,.row .km,.hd .yr,.hd .km{display:none}}
+  nav.top a.on{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--oliva)}
+  .mast{padding:8px 0 18px;border-bottom:3px solid var(--oliva)}
+  .mast h1{font:800 clamp(48px,12vw,104px)/0.85 Archivo;letter-spacing:-.02em;margin:0;text-transform:uppercase}
+  .mast p{color:var(--mut);margin:8px 0 0;font:500 16px/1.3 Archivo}
+  /* Filtros */
+  .filtros{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:5;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  .grp .lab{font:600 11px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);width:84px;flex:none}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 13px;font:600 13px/1 Inter;cursor:pointer}
+  .chip.on{background:var(--oliva);border-color:var(--oliva);color:#fff}
+  .count{font:600 13px/1 Inter;color:var(--mut);margin:4px 2px 0}
+  /* Tarjetas */
+  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .veh{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .foto{background:linear-gradient(170deg,#f3f5f2,#e7eae4);border-bottom:1px solid var(--line);padding:14px 14px 8px;position:relative}
+  .foto .tipo{position:absolute;top:10px;right:10px;font:600 11px/1 Inter;letter-spacing:.06em;text-transform:uppercase;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--mut)}
+  .foto svg{display:block;width:100%;height:92px}
+  .cuerpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .mdl{font:700 19px/1.1 Archivo}
+  .specs{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mut);font-size:13.5px}
+  .ncap{display:inline-flex;align-items:center;gap:6px;font:700 13px/1 Inter}
+  .pt{width:11px;height:11px;border-radius:50%}
+  .precio{margin-top:auto;font:800 26px/1 Archivo;text-decoration:underline;text-decoration-color:var(--oliva);text-decoration-thickness:3px;text-underline-offset:4px}
+  .cabe{font:700 11px/1 Inter;color:var(--verde);letter-spacing:.04em}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="top"><a href="/">Finanzas</a><a href="/carro" class="on">Carro</a></nav>
+  <div class="mast"><h1>Carro</h1><p>Lista de alternativas. Filtra y enfócate en lo que te sirve.</p></div>
 
-  <div class="mast">
-    <h1>Carro</h1>
-    <p>Semáforo de compra. La seguridad decide: verde pasa, rojo no.</p>
-    <div class="params">
-      <div><span>Nuevo</span><b>hasta $80 M</b></div>
-      <div><span>Usado</span><b>hasta $50 M · 120k km</b></div>
-      <div><span>Manda</span><b>Latin NCAP</b></div>
-      <div><span>Uso</span><b>Ciudad, poco</b></div>
-    </div>
-  </div>
+  <div class="filtros" id="filtros"></div>
+  <div class="count" id="count"></div>
+  <div class="lista" id="lista"></div>
 
-  <div class="verdicts" id="verdicts"></div>
-
-  <section class="hero">
-    <h2>Mapa de compra <small>usados · precio contra kilometraje</small></h2>
-    <div class="ln"></div>
-    <div id="scatter"></div>
-    <div class="leg">
-      <span><span class="sw" style="background:var(--verde)"></span>5★ seguro</span>
-      <span><span class="sw" style="background:var(--ambar)"></span>3–4★</span>
-      <span><span class="sw" style="background:var(--rojo)"></span>≤2★ evitar</span>
-      <span><span class="sw" style="background:#9aa6ae"></span>sin dato</span>
-      <span>— recuadro verde = cabe en presupuesto</span>
-    </div>
-  </section>
-
-  <section><h2>Nuevo <small>0 km · hasta $80 M</small></h2><div class="ln"></div><div id="s-nuevo"></div>
-    <div class="note">A ≤$80M, los 0 km con 5★ son pocos; casi toda SUV nueva se pasa. Faltan por sumar Toyota, Kia, Hyundai, Suzuki, Renault.</div></section>
-  <section><h2>Usado · SUV <small>camionetas de segunda</small></h2><div class="ln"></div><div id="s-suv"></div>
-    <div class="note">Una SUV segura de segunda casi no baja de $60M → se sale del tope. Pendiente: Subaru, Toyota, Mazda SUV.</div></section>
-  <section><h2>Usado · Automóvil <small>sedán / hatch de segunda</small></h2><div class="ln"></div><div id="s-auto"></div></section>
-
-  <footer>Fuentes: MercadoLibre, TuCarro, Auto y MotoFeria, Carroya, Superbid · Latin/Euro NCAP. Precios de oferta, no de cierre. Antes de comprar: peritaje. · <b id="fecha"></b></footer>
+  <footer>Imagen = silueta por tipo de carrocería (foto real por unidad, pendiente). Precios de oferta, no de cierre · Latin/Euro NCAP. · <b id="fecha"></b></footer>
 </div>
 
 <script async src="/gc.js"></script>
@@ -119,61 +75,54 @@ const DATA=[
   {marca:"Mazda",modelo:"2",carr:"Automóvil",tipo:"Usado",anio:2015,km:69860,precio:36000000,ncap:2,ciudad:"Bogotá"},
   {marca:"Mazda",modelo:"2",carr:"Automóvil",tipo:"Usado",anio:2015,km:114000,precio:41000000,ncap:2,ciudad:"Bucaramanga"}
 ];
-const PN=80000000,PU=50000000,KU=120000;
 const mm=n=>"$ "+(n/1e6).toLocaleString("es-CO",{maximumFractionDigits:1})+" M";
-const km=n=>n===0?"0 km":n.toLocaleString("es-CO")+" km";
-const fit=v=>v.tipo==="Nuevo"?v.precio<=PN:(v.precio<=PU&&v.km<=KU);
 const color=n=>n>=5?"var(--verde)":(n>=3?"var(--ambar)":(n!=null?"var(--rojo)":"#9aa6ae"));
-const ncapTxt=n=>n!=null?n+"★":"s/d";
+const ncapT=n=>n!=null?n+"★ NCAP":"NCAP s/d";
+const suvSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#5E6B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 42 L16 24 Q18 19 26 19 L84 19 Q91 19 97 26 L110 40"/><path d="M6 42 H114"/><circle cx="34" cy="45" r="9" fill="#FDFDFC"/><circle cx="90" cy="45" r="9" fill="#FDFDFC"/></svg>';
+const autoSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#5E6B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42 L26 42 L40 25 Q44 21 52 21 L74 21 Q83 21 89 30 L112 42"/><path d="M4 42 H116"/><circle cx="36" cy="45" r="9" fill="#FDFDFC"/><circle cx="90" cy="45" r="9" fill="#FDFDFC"/></svg>';
 
-// Veredictos
-(function(){
-  const u=DATA.filter(v=>v.tipo==="Usado");
-  const seguro=u.filter(fit).filter(v=>v.ncap>=5).sort((a,b)=>a.precio-b.precio)[0];
-  const barato=u.filter(v=>v.ncap!=null&&v.ncap<=2).sort((a,b)=>a.precio-b.precio)[0];
-  const tile=(cls,lab,v,msg)=>`<div class="vd ${cls}"><div class="lab"><span class="light"></span>${lab}</div>
-    <div class="car">${v.marca} ${v.modelo} · ${v.anio}</div>
-    <div class="figs"><b>${mm(v.precio)}</b> · ${km(v.km)} · <b>${ncapTxt(v.ncap)} Latin NCAP</b><br>${msg}</div></div>`;
-  let h="";
-  if(seguro) h+=tile("go","Luz verde: seguro y cabe",seguro,"El mejor equilibrio seguridad + presupuesto.");
-  if(barato) h+=tile("stop","Ojo: barato pero flojo",barato,"Imbatible en precio, pero rajado en choque.");
-  document.getElementById("verdicts").innerHTML=h;
-})();
-
-// Filas por sección
-function filas(el,rows,usado){
-  rows.sort((a,b)=>a.precio-b.precio);
-  let h=`<div class="row hd"><span></span><span>Marca · modelo</span><span class="yr">Año</span><span class="km" style="text-align:right">Km</span><span style="text-align:right">Precio</span><span style="text-align:right">NCAP</span></div>`;
-  h+=rows.map(v=>`<div class="row ${fit(v)?'fit':''}">
-    <span class="dot" style="background:${color(v.ncap)}"></span>
-    <span><span class="mdl">${v.marca} ${v.modelo}</span> <span class="mut">${v.ciudad}</span></span>
-    <span class="yr mut">${v.anio}</span>
-    <span class="km mut" style="text-align:right">${usado?v.km.toLocaleString("es-CO"):"0"}</span>
-    <span class="pr">${mm(v.precio)}</span>
-    <span class="ncap" style="color:${color(v.ncap)}">${ncapTxt(v.ncap)}${fit(v)?' <span class="flag">✓ cabe</span>':''}</span>
-  </div>`).join("");
-  document.getElementById(el).innerHTML=h;
+const F={tipo:"Todos",carr:"Todos",precio:"Todos",km:"Todos",ncap:"Todos"};
+const GRUPOS=[
+  ["precio","Precio",["Todos","< $40M","≥ $40M"]],
+  ["tipo","Estado",["Todos","Nuevo","Usado"]],
+  ["carr","Tipo",["Todos","SUV","Automóvil"]],
+  ["km","Kilometraje",["Todos","≤ 60k","≤ 120k"]],
+  ["ncap","Seguridad",["Todos","5★","≥ 4★"]]
+];
+function pasa(v){
+  if(F.tipo!=="Todos"&&v.tipo!==F.tipo)return false;
+  if(F.carr!=="Todos"&&v.carr!==F.carr)return false;
+  if(F.precio==="< $40M"&&!(v.precio<40000000))return false;
+  if(F.precio==="≥ $40M"&&!(v.precio>=40000000))return false;
+  if(F.km==="≤ 60k"&&!(v.km<=60000))return false;
+  if(F.km==="≤ 120k"&&!(v.km<=120000))return false;
+  if(F.ncap==="5★"&&!(v.ncap>=5))return false;
+  if(F.ncap==="≥ 4★"&&!(v.ncap>=4))return false;
+  return true;
 }
-filas("s-nuevo",DATA.filter(v=>v.tipo==="Nuevo"),false);
-filas("s-suv",DATA.filter(v=>v.tipo==="Usado"&&v.carr==="SUV"),true);
-filas("s-auto",DATA.filter(v=>v.tipo==="Usado"&&v.carr==="Automóvil"),true);
-
-// Scatter
-(function(){
-  const U=DATA.filter(v=>v.tipo==="Usado");
-  const W=700,H=360,m={t:14,r:18,b:46,l:64},iw=W-m.l-m.r,ih=H-m.t-m.b;
-  const kM=160000,pMin=30000000,pMax=80000000;
-  const x=k=>m.l+(k/kM)*iw,y=p=>m.t+ih-((p-pMin)/(pMax-pMin))*ih;
-  const c=n=>n>=5?"#1E9E57":(n>=3?"#E0922A":(n!=null?"#D1483F":"#9aa6ae"));
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio contra kilometraje">`;
-  s+=`<rect x="${x(0)}" y="${y(PU)}" width="${x(KU)-x(0)}" height="${y(pMin)-y(PU)}" fill="#1E9E5712" stroke="#1E9E5755" stroke-dasharray="4 3"/>`;
-  s+=`<text x="${x(KU)-6}" y="${y(PU)+15}" fill="#1E9E57" font-size="11" font-family="Archivo" font-weight="700" text-anchor="end">CABE</text>`;
-  for(let p=30000000;p<=80000000;p+=10000000){s+=`<line x1="${m.l}" y1="${y(p)}" x2="${W-m.r}" y2="${y(p)}" stroke="#D4D9DE"/><text x="${m.l-8}" y="${y(p)+4}" fill="#616A72" font-size="10" text-anchor="end">$${p/1e6}M</text>`;}
-  for(let k=0;k<=160000;k+=40000){s+=`<text x="${x(k)}" y="${H-m.b+16}" fill="#616A72" font-size="10" text-anchor="middle">${k/1000}k km</text>`;}
-  U.forEach(v=>{s+=`<circle cx="${x(Math.min(v.km,kM))}" cy="${y(Math.max(Math.min(v.precio,pMax),pMin))}" r="${fit(v)?6.5:5}" fill="${c(v.ncap)}" stroke="#E9EBEE" stroke-width="1.5"><title>${v.marca} ${v.modelo} ${v.anio} · ${v.km.toLocaleString("es-CO")} km · ${mm(v.precio)} · ${ncapTxt(v.ncap)}</title></circle>`;});
-  s+=`</svg>`;
-  document.getElementById("scatter").innerHTML=s;
-})();
+function barra(){
+  document.getElementById("filtros").innerHTML=GRUPOS.map(([k,lab,ops])=>
+    `<div class="grp"><span class="lab">${lab}</span>${ops.map(o=>`<button class="chip ${F[k]===o?'on':''}" data-k="${k}" data-o="${o}">${o}</button>`).join("")}</div>`).join("");
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{F[b.dataset.k]=b.dataset.o;render();});
+}
+function render(){
+  barra();
+  const rows=DATA.filter(pasa).sort((a,b)=>a.precio-b.precio);
+  document.getElementById("count").textContent=`${rows.length} de ${DATA.length} vehículos`;
+  document.getElementById("lista").innerHTML=rows.map(v=>{
+    const cabe=v.tipo==="Nuevo"?v.precio<=80000000:(v.precio<=50000000&&v.km<=120000);
+    return `<div class="veh">
+      <div class="foto"><span class="tipo">${v.tipo}</span>${v.carr==="SUV"?suvSVG:autoSVG}</div>
+      <div class="cuerpo">
+        <div class="mdl">${v.marca} ${v.modelo}</div>
+        <div class="specs"><span>${v.anio}</span><span>${v.tipo==="Nuevo"?"0 km":v.km.toLocaleString("es-CO")+" km"}</span><span>${v.carr}</span><span>${v.ciudad}</span></div>
+        <div class="ncap" style="color:${color(v.ncap)}"><span class="pt" style="background:${color(v.ncap)}"></span>${ncapT(v.ncap)}</div>
+        <div class="precio">${mm(v.precio)}</div>
+        ${cabe?'<div class="cabe">✓ cabe en presupuesto</div>':''}
+      </div></div>`;
+  }).join("")||'<p style="color:var(--mut)">Nada con esos filtros. Quita alguno.</p>';
+}
+render();
 document.getElementById("fecha").textContent="Actualizado 2026-12-24";
 </script>
 </body>
