@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carro · Ficha de decisión</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECEFF1; --paper2:#E3E8EB; --ink:#14181B; --soft:#5B6670; --line:#C7D0D6;
+    --amber:#C77A12; --teal:#0F7B82; --red:#BF4A3C;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px 72px}
+  /* Placa / encabezado */
+  header{border-bottom:3px solid var(--ink);padding:26px 0 14px;margin-bottom:8px}
+  .kicker{font:600 12px/1 Inter;letter-spacing:.22em;color:var(--soft);text-transform:uppercase}
+  h1{font:700 clamp(42px,9vw,86px)/0.92 Oswald;letter-spacing:.01em;margin:8px 0 6px}
+  .lede{max-width:60ch;color:var(--soft);margin:0}
+  .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font:600 13px/1 Inter}
+  .meta b{font:600 19px/1 Oswald;display:block;margin-top:4px;color:var(--ink);letter-spacing:.02em}
+  .meta span{color:var(--soft);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+  h2{font:600 15px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:44px 0 2px}
+  h2 .c{color:var(--soft);font-weight:500;letter-spacing:.02em;text-transform:none}
+  .rule{height:1px;background:var(--line);margin:10px 0 14px}
+  /* Hero */
+  .hero{margin:22px 0 6px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:12.5px;margin:4px 2px}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  /* Tabla */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font:600 11px/1 Inter;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+  td.n{font:600 15px/1 Oswald;letter-spacing:.02em}
+  td.r,th.r{text-align:right}
+  tr.fit td{background:#dcebc733}
+  .chip{display:inline-block;font:600 12px/1 Oswald;letter-spacing:.04em;padding:3px 8px;border-radius:2px;color:#fff}
+  .c5{background:var(--teal)} .c34{background:var(--amber)} .c2{background:var(--red)} .cx{background:#9aa6ae}
+  .flag{font:700 11px/1 Oswald;letter-spacing:.06em;color:var(--teal)}
+  .note{border-left:3px solid var(--amber);padding:8px 0 8px 14px;color:var(--soft);font-size:13.5px;margin:14px 2px}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--soft);font-size:12px}
+  a{color:var(--teal)}
+  svg{max-width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Proyecto personal · Bogotá</div>
+    <h1>CARRO</h1>
+    <p class="lede">Ficha de decisión. Alternativas disponibles en Colombia —nuevo y usado— con precio, kilometraje y seguridad Latin NCAP, para elegir un A→B seguro y sobrio.</p>
+    <div class="meta">
+      <div><span>Nuevo</span><b>≤ $80 M</b></div>
+      <div><span>Usado</span><b>≤ $50 M · ≤120k km</b></div>
+      <div><span>Prioridad</span><b>Seguridad</b></div>
+      <div><span>Uso</span><b>Bajo · ciudad</b></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Mapa de decisión <span class="c">— usados: precio contra kilometraje</span></h2>
+    <div class="rule"></div>
+    <div id="scatter"></div>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--teal)"></span>5★ Latin NCAP</span>
+      <span><span class="sw" style="background:var(--amber)"></span>3–4★</span>
+      <span><span class="sw" style="background:var(--red)"></span>≤2★</span>
+      <span><span class="sw" style="background:#9aa6ae"></span>sin dato</span>
+      <span>· Recuadro = objetivo (≤$50M y ≤120k km)</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Nuevo <span class="c">— 0 km, hasta $80 M</span></h2>
+    <div class="rule"></div>
+    <div id="t-nuevo"></div>
+    <div class="note">A ≤$80M, los 0 km seguros (5★) son contados: casi todo lo nuevo —SUV incluidas— arranca por encima. Faltan por sumar marcas (Toyota, Kia, Hyundai, Suzuki, Renault).</div>
+  </section>
+
+  <section>
+    <h2>Usado · SUV <span class="c">— camionetas de segunda</span></h2>
+    <div class="rule"></div>
+    <div id="t-suv"></div>
+    <div class="note">Dato duro: una SUV segura de segunda casi no baja de $60M → se sale del tope de usado ($50M). Pendiente sumar Subaru, Toyota, Mazda SUV.</div>
+  </section>
+
+  <section>
+    <h2>Usado · Automóvil <span class="c">— sedán / hatch de segunda</span></h2>
+    <div class="rule"></div>
+    <div id="t-auto"></div>
+  </section>
+
+  <footer>
+    <div>Fuentes: MercadoLibre, TuCarro, Auto y MotoFeria, Carroya, Superbid · Latin/Euro NCAP. Precios de oferta (no de cierre). Antes de comprar: peritaje independiente. · <b id="fecha"></b></div>
+  </footer>
+</div>
+
+<script async src="/gc.js"></script>
+<script>
+const DATA = [
+  // marca, modelo, carroceria, tipo, anio, km, precio, ncap (5/4/3/2/0 o null), ciudad, fuente
+  {marca:"VW",modelo:"Polo",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:62000000,ncap:5,ciudad:"—",fuente:"Concesionario"},
+  {marca:"Honda",modelo:"City",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:75900000,ncap:5,ciudad:"—",fuente:"Concesionario"},
+  {marca:"VW",modelo:"Virtus",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:79990000,ncap:5,ciudad:"—",fuente:"Concesionario"},
+
+  {marca:"Honda",modelo:"HR-V 1.8 LX",carr:"SUV",tipo:"Usado",anio:2016,km:90000,precio:60000000,ncap:5,ciudad:"Bogotá",fuente:"MercadoLibre"},
+  {marca:"Honda",modelo:"HR-V 1.8 LX",carr:"SUV",tipo:"Usado",anio:2018,km:112000,precio:67500000,ncap:5,ciudad:"Envigado",fuente:"MercadoLibre"},
+  {marca:"Honda",modelo:"CR-V",carr:"SUV",tipo:"Usado",anio:2015,km:124000,precio:77000000,ncap:null,ciudad:"Bogotá (Suba)",fuente:"MercadoLibre"},
+
+  {marca:"Mercedes",modelo:"A200",carr:"Automóvil",tipo:"Usado",anio:2015,km:60000,precio:46990000,ncap:5,ciudad:"Bogotá",fuente:"MercadoLibre"},
+  {marca:"Mercedes",modelo:"CLA200",carr:"Automóvil",tipo:"Usado",anio:2014,km:125720,precio:46990000,ncap:5,ciudad:"Bogotá",fuente:"Auto y MotoFeria"},
+  {marca:"Mercedes",modelo:"A200",carr:"Automóvil",tipo:"Usado",anio:2017,km:51000,precio:66900000,ncap:5,ciudad:"—",fuente:"MercadoLibre"},
+  {marca:"VW",modelo:"Virtus Comfortline",carr:"Automóvil",tipo:"Usado",anio:2019,km:81000,precio:50000000,ncap:5,ciudad:"Bogotá (Engativá)",fuente:"MercadoLibre"},
+  {marca:"VW",modelo:"Virtus Comfortline",carr:"Automóvil",tipo:"Usado",anio:2019,km:36020,precio:60900000,ncap:5,ciudad:"Bogotá (Usaquén)",fuente:"MercadoLibre"},
+  {marca:"VW",modelo:"Polo Highline",carr:"Automóvil",tipo:"Usado",anio:2020,km:58513,precio:54900000,ncap:5,ciudad:"Bogotá (Engativá)",fuente:"TuCarro"},
+  {marca:"Mazda",modelo:"2",carr:"Automóvil",tipo:"Usado",anio:2015,km:69860,precio:36000000,ncap:2,ciudad:"Bogotá (Chapinero)",fuente:"MercadoLibre"},
+  {marca:"Mazda",modelo:"2",carr:"Automóvil",tipo:"Usado",anio:2015,km:114000,precio:41000000,ncap:2,ciudad:"Bucaramanga",fuente:"MercadoLibre"}
+];
+const PN=80000000, PU=50000000, KU=120000;
+const cop=n=>n===0?"0 km nuevo":"$"+n.toLocaleString("es-CO");
+const copP=n=>"$"+(n/1e6).toLocaleString("es-CO",{maximumFractionDigits:1})+" M";
+const fit=v=> v.tipo==="Nuevo" ? v.precio<=PN : (v.precio<=PU && v.km<=KU);
+const chip=n=>{ if(n>=5)return'<span class="chip c5">5★</span>'; if(n>=3)return'<span class="chip c34">'+n+'★</span>'; if(n!=null)return'<span class="chip c2">'+n+'★</span>'; return'<span class="chip cx">s/d</span>'; };
+
+function tabla(el, rows, usado){
+  rows.sort((a,b)=>a.precio-b.precio);
+  let h=`<table><thead><tr><th>Marca · modelo</th><th>Año</th>${usado?'<th class="r">Km</th>':''}<th class="r">Precio</th><th>Latin NCAP</th><th>Ciudad</th><th></th></tr></thead><tbody>`;
+  h+=rows.map(v=>`<tr class="${fit(v)?'fit':''}">
+    <td class="n">${v.marca} ${v.modelo}</td><td>${v.anio}</td>
+    ${usado?`<td class="r">${v.km.toLocaleString("es-CO")}</td>`:''}
+    <td class="r n">${copP(v.precio)}</td><td>${chip(v.ncap)}</td><td style="color:var(--soft)">${v.ciudad}</td>
+    <td>${fit(v)?'<span class="flag">✓ en tope</span>':''}</td></tr>`).join("");
+  document.getElementById(el).innerHTML=h+"</tbody></table>";
+}
+tabla("t-nuevo", DATA.filter(v=>v.tipo==="Nuevo"), false);
+tabla("t-suv", DATA.filter(v=>v.tipo==="Usado"&&v.carr==="SUV"), true);
+tabla("t-auto", DATA.filter(v=>v.tipo==="Usado"&&v.carr==="Automóvil"), true);
+
+// Scatter usados precio x km
+(function(){
+  const U=DATA.filter(v=>v.tipo==="Usado");
+  const W=680,H=350,m={t:14,r:16,b:44,l:62},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const kmMax=160000,pMin=30000000,pMax=80000000;
+  const x=k=>m.l+(k/kmMax)*iw, y=p=>m.t+ih-((p-pMin)/(pMax-pMin))*ih;
+  const col=n=> n>=5?"#0F7B82":(n>=3?"#C77A12":(n!=null?"#BF4A3C":"#9aa6ae"));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio contra kilometraje de usados">`;
+  s+=`<rect x="${x(0)}" y="${y(PU)}" width="${x(KU)-x(0)}" height="${y(pMin)-y(PU)}" fill="#0F7B8215" stroke="#0F7B8255" stroke-dasharray="4 3"/>`;
+  s+=`<text x="${x(KU)-6}" y="${y(PU)+15}" fill="#0F7B82" font-size="11" font-family="Oswald" text-anchor="end">OBJETIVO</text>`;
+  for(let p=30000000;p<=80000000;p+=10000000){s+=`<line x1="${m.l}" y1="${y(p)}" x2="${W-m.r}" y2="${y(p)}" stroke="#C7D0D6"/><text x="${m.l-8}" y="${y(p)+4}" fill="#5B6670" font-size="10" text-anchor="end">$${p/1e6}M</text>`;}
+  for(let k=0;k<=160000;k+=40000){s+=`<text x="${x(k)}" y="${H-m.b+16}" fill="#5B6670" font-size="10" text-anchor="middle">${k/1000}k km</text>`;}
+  U.forEach(v=>{ s+=`<circle cx="${x(Math.min(v.km,kmMax))}" cy="${y(Math.max(Math.min(v.precio,pMax),pMin))}" r="${fit(v)?6:4.5}" fill="${col(v.ncap)}" stroke="#ECEFF1" stroke-width="1.5"><title>${v.marca} ${v.modelo} ${v.anio} · ${v.km.toLocaleString("es-CO")} km · ${cop(v.precio)} · NCAP ${v.ncap??'s/d'}★</title></circle>`;});
+  s+=`</svg>`;
+  document.getElementById("scatter").innerHTML=s;
+})();
+document.getElementById("fecha").textContent="Actualizado 2026-12-24";
+</script>
+</body>
+</html>
