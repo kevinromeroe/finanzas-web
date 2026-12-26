@@ -14,7 +14,7 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px 80px}
   a{color:inherit}
   nav.top{display:flex;gap:26px;padding:16px 0;font:600 13px/1 Inter;letter-spacing:.06em;text-transform:uppercase}
   nav.top a{color:var(--mut);text-decoration:none}
@@ -30,9 +30,9 @@
   .count{font:600 13px/1 Inter;color:var(--mut);margin:4px 2px 0}
   .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .veh{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-  .foto{position:relative;height:170px;background:linear-gradient(170deg,#eef1ec,#e4e8e1);border-bottom:1px solid var(--line)}
+  .foto{position:relative;height:172px;background:linear-gradient(170deg,#eef1ec,#e4e8e1);border-bottom:1px solid var(--line)}
   .foto .silueta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px}
-  .foto .silueta svg{width:80%;height:80%}
+  .foto .silueta svg{width:78%;height:78%}
   .foto .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .foto .tipo{position:absolute;top:10px;right:10px;z-index:2;font:600 11px/1 Inter;letter-spacing:.06em;text-transform:uppercase;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--mut)}
   .cuerpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -48,24 +48,25 @@
 <body>
 <div class="wrap">
   <nav class="top"><a href="/">Finanzas</a><a href="/carro" class="on">Carro</a></nav>
-  <div class="mast"><h1>Carro</h1><p>Lista de alternativas. Filtra y enfócate en lo que te sirve.</p></div>
+  <div class="mast"><h1>Carro</h1><p>Lista de alternativas, varias marcas. Filtra y enfócate en lo que te sirve.</p></div>
 
   <div class="filtros" id="filtros"></div>
   <div class="count" id="count"></div>
   <div class="lista" id="lista"></div>
 
-  <footer>Foto: referencia del modelo (no de la unidad exacta). Precios de oferta, no de cierre · Latin/Euro NCAP. · <b id="fecha"></b></footer>
+  <footer>Foto: referencia del modelo (no de la unidad exacta). NCAP: ★ = Latin/Euro NCAP verificado · s/d = sin dato verificado aún. Precios de oferta, no de cierre. · <b id="fecha"></b></footer>
 </div>
 
 <script async src="/gc.js"></script>
 <script>
 const DATA=[
-  {marca:"VW",modelo:"Polo",img:"vw-polo",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:62000000,ncap:5,ciudad:"—"},
-  {marca:"Honda",modelo:"City",img:"honda-city",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:75900000,ncap:5,ciudad:"—"},
-  {marca:"VW",modelo:"Virtus",img:"vw-virtus",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:79990000,ncap:5,ciudad:"—"},
-  {marca:"Honda",modelo:"HR-V 1.8 LX",img:"honda-hrv",carr:"SUV",tipo:"Usado",anio:2016,km:90000,precio:60000000,ncap:5,ciudad:"Bogotá"},
-  {marca:"Honda",modelo:"HR-V 1.8 LX",img:"honda-hrv",carr:"SUV",tipo:"Usado",anio:2018,km:112000,precio:67500000,ncap:5,ciudad:"Envigado"},
-  {marca:"Honda",modelo:"CR-V",img:"honda-crv",carr:"SUV",tipo:"Usado",anio:2015,km:124000,precio:77000000,ncap:null,ciudad:"Bogotá"},
+  {marca:"VW",modelo:"Polo",img:"vw-polo",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:62000000,ncap:5,ciudad:"0 km"},
+  {marca:"Honda",modelo:"City",img:"honda-city",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:75900000,ncap:5,ciudad:"0 km"},
+  {marca:"Mazda",modelo:"2 Touring",img:"mazda-2",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:78150000,ncap:2,ciudad:"0 km"},
+  {marca:"VW",modelo:"Virtus",img:"vw-virtus",carr:"Automóvil",tipo:"Nuevo",anio:2026,km:0,precio:79990000,ncap:5,ciudad:"0 km"},
+  {marca:"Honda",modelo:"WR-V",img:"honda-wrv",carr:"SUV",tipo:"Nuevo",anio:2026,km:0,precio:96900000,ncap:null,ciudad:"0 km"},
+  {marca:"Honda",modelo:"HR-V",img:"honda-hrv",carr:"SUV",tipo:"Nuevo",anio:2026,km:0,precio:101900000,ncap:5,ciudad:"0 km"},
+
   {marca:"Mercedes",modelo:"A200",img:"mb-a200",carr:"Automóvil",tipo:"Usado",anio:2015,km:60000,precio:46990000,ncap:5,ciudad:"Bogotá"},
   {marca:"Mercedes",modelo:"CLA200",img:"mb-cla",carr:"Automóvil",tipo:"Usado",anio:2014,km:125720,precio:46990000,ncap:5,ciudad:"Bogotá"},
   {marca:"Mercedes",modelo:"A200",img:"mb-a200",carr:"Automóvil",tipo:"Usado",anio:2017,km:51000,precio:66900000,ncap:5,ciudad:"—"},
@@ -73,7 +74,27 @@ const DATA=[
   {marca:"VW",modelo:"Virtus Comfortline",img:"vw-virtus",carr:"Automóvil",tipo:"Usado",anio:2019,km:36020,precio:60900000,ncap:5,ciudad:"Bogotá"},
   {marca:"VW",modelo:"Polo Highline",img:"vw-polo",carr:"Automóvil",tipo:"Usado",anio:2020,km:58513,precio:54900000,ncap:5,ciudad:"Bogotá"},
   {marca:"Mazda",modelo:"2",img:"mazda-2",carr:"Automóvil",tipo:"Usado",anio:2015,km:69860,precio:36000000,ncap:2,ciudad:"Bogotá"},
-  {marca:"Mazda",modelo:"2",img:"mazda-2",carr:"Automóvil",tipo:"Usado",anio:2015,km:114000,precio:41000000,ncap:2,ciudad:"Bucaramanga"}
+  {marca:"Mazda",modelo:"2",img:"mazda-2",carr:"Automóvil",tipo:"Usado",anio:2015,km:114000,precio:41000000,ncap:2,ciudad:"Bucaramanga"},
+  {marca:"Kia",modelo:"Rio",img:"kia-rio",carr:"Automóvil",tipo:"Usado",anio:2020,km:44956,precio:66000000,ncap:0,ciudad:"—"},
+  {marca:"Kia",modelo:"Rio",img:"kia-rio",carr:"Automóvil",tipo:"Usado",anio:2019,km:76307,precio:52000000,ncap:0,ciudad:"Barranquilla"},
+  {marca:"Hyundai",modelo:"Accent",img:"hyundai-accent",carr:"Automóvil",tipo:"Usado",anio:2019,km:88400,precio:49500000,ncap:0,ciudad:"—"},
+  {marca:"Renault",modelo:"Stepway Intens",img:"renault-stepway",carr:"Automóvil",tipo:"Usado",anio:2019,km:59200,precio:54600000,ncap:null,ciudad:"Bogotá"},
+  {marca:"Renault",modelo:"Logan Intens",img:"renault-logan",carr:"Automóvil",tipo:"Usado",anio:2019,km:82105,precio:48500000,ncap:null,ciudad:"Bogotá"},
+  {marca:"Nissan",modelo:"Versa",img:"nissan-versa",carr:"Automóvil",tipo:"Usado",anio:2020,km:67000,precio:61000000,ncap:null,ciudad:"Duitama"},
+  {marca:"Chevrolet",modelo:"Onix Turbo LT",img:"chevrolet-onix",carr:"Automóvil",tipo:"Usado",anio:2021,km:66400,precio:45000000,ncap:3,ciudad:"—"},
+
+  {marca:"Honda",modelo:"HR-V 1.8 LX",img:"honda-hrv",carr:"SUV",tipo:"Usado",anio:2016,km:90000,precio:60000000,ncap:5,ciudad:"Bogotá"},
+  {marca:"Honda",modelo:"HR-V 1.8 LX",img:"honda-hrv",carr:"SUV",tipo:"Usado",anio:2018,km:112000,precio:67500000,ncap:5,ciudad:"Envigado"},
+  {marca:"Honda",modelo:"CR-V",img:"honda-crv",carr:"SUV",tipo:"Usado",anio:2015,km:124000,precio:77000000,ncap:null,ciudad:"Bogotá"},
+  {marca:"Hyundai",modelo:"Creta Premium",img:"hyundai-creta",carr:"SUV",tipo:"Usado",anio:2019,km:90625,precio:59900000,ncap:null,ciudad:"Medellín"},
+  {marca:"Hyundai",modelo:"Creta Premium",img:"hyundai-creta",carr:"SUV",tipo:"Usado",anio:2020,km:85300,precio:65900000,ncap:null,ciudad:"Bogotá"},
+  {marca:"Renault",modelo:"Duster Dynamique",img:"renault-duster",carr:"SUV",tipo:"Usado",anio:2020,km:73000,precio:62900000,ncap:3,ciudad:"Medellín"},
+  {marca:"Nissan",modelo:"Kicks Advance",img:"nissan-kicks",carr:"SUV",tipo:"Usado",anio:2020,km:80800,precio:63900000,ncap:null,ciudad:"Bogotá"},
+  {marca:"Chevrolet",modelo:"Tracker Turbo",img:"chevrolet-tracker",carr:"SUV",tipo:"Usado",anio:2021,km:64700,precio:50000000,ncap:null,ciudad:"—"},
+  {marca:"Suzuki",modelo:"Vitara GL",img:"suzuki-vitara",carr:"SUV",tipo:"Usado",anio:2019,km:39005,precio:70000000,ncap:null,ciudad:"Medellín"},
+  {marca:"Mazda",modelo:"CX-30 Touring",img:"mazda-cx30",carr:"SUV",tipo:"Usado",anio:2019,km:93000,precio:68000000,ncap:null,ciudad:"—"},
+  {marca:"Kia",modelo:"Sonet",img:"kia-sonet",carr:"SUV",tipo:"Usado",anio:2023,km:45000,precio:82000000,ncap:null,ciudad:"—"},
+  {marca:"Toyota",modelo:"Corolla Cross",img:"toyota-corolla-cross",carr:"SUV",tipo:"Usado",anio:2023,km:67171,precio:109900000,ncap:5,ciudad:"Medellín"}
 ];
 const mm=n=>"$ "+(n/1e6).toLocaleString("es-CO",{maximumFractionDigits:1})+" M";
 const color=n=>n>=5?"var(--verde)":(n>=3?"var(--ambar)":(n!=null?"var(--rojo)":"#9aa6ae"));
@@ -81,17 +102,20 @@ const ncapT=n=>n!=null?n+"★ NCAP":"NCAP s/d";
 const suvSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#9aa6ae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 42 L16 24 Q18 19 26 19 L84 19 Q91 19 97 26 L110 40"/><path d="M6 42 H114"/><circle cx="34" cy="45" r="9"/><circle cx="90" cy="45" r="9"/></svg>';
 const autoSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#9aa6ae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42 L26 42 L40 25 Q44 21 52 21 L74 21 Q83 21 89 30 L112 42"/><path d="M4 42 H116"/><circle cx="36" cy="45" r="9"/><circle cx="90" cy="45" r="9"/></svg>';
 
-const F={precio:"Todos",tipo:"Todos",carr:"Todos",km:"Todos",ncap:"Todos"};
+const F={precio:"Todos",tipo:"Todos",carr:"Todos",km:"Todos",ncap:"Todos",marca:"Todas"};
+const MARCAS=["Todas",...[...new Set(DATA.map(v=>v.marca))].sort()];
 const GRUPOS=[
   ["precio","Precio",["Todos","< $40M","≥ $40M"]],
   ["tipo","Estado",["Todos","Nuevo","Usado"]],
   ["carr","Tipo",["Todos","SUV","Automóvil"]],
   ["km","Kilometraje",["Todos","≤ 60k","≤ 120k"]],
-  ["ncap","Seguridad",["Todos","5★","≥ 4★"]]
+  ["ncap","Seguridad",["Todos","5★","≥ 4★"]],
+  ["marca","Marca",MARCAS]
 ];
 function pasa(v){
   if(F.tipo!=="Todos"&&v.tipo!==F.tipo)return false;
   if(F.carr!=="Todos"&&v.carr!==F.carr)return false;
+  if(F.marca!=="Todas"&&v.marca!==F.marca)return false;
   if(F.precio==="< $40M"&&!(v.precio<40000000))return false;
   if(F.precio==="≥ $40M"&&!(v.precio>=40000000))return false;
   if(F.km==="≤ 60k"&&!(v.km<=60000))return false;
@@ -126,7 +150,7 @@ function render(){
   }).join("")||'<p style="color:var(--mut)">Nada con esos filtros. Quita alguno.</p>';
 }
 render();
-document.getElementById("fecha").textContent="Actualizado 2026-12-24";
+document.getElementById("fecha").textContent="Actualizado 2026-12-25";
 </script>
 </body>
 </html>
