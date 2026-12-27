@@ -43,6 +43,16 @@
   .precio{margin-top:auto;font:800 26px/1 Archivo;text-decoration:underline;text-decoration-color:var(--oliva);text-decoration-thickness:3px;text-underline-offset:4px}
   .cabe{font:700 11px/1 Inter;color:var(--verde);letter-spacing:.04em}
   footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:12px}
+  .toolbar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .toolbar2 input[type=search]{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter;background:var(--panel);color:var(--ink)}
+  .toolbar2 select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter;background:var(--panel);color:var(--ink);cursor:pointer}
+  .toolbar2 button{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mut);font:600 13px Inter;cursor:pointer}
+  .toolbar2 button:hover{color:var(--rojo);border-color:var(--rojo)}
+  .chip{transition:background .12s,border-color .12s,color .12s}
+  .chip:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--oliva);outline-offset:2px}
+  .veh{transition:transform .14s ease,box-shadow .14s ease}
+  .veh:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(20,24,27,.10)}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}.veh:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -50,8 +60,21 @@
   <nav class="top"><a href="/">Finanzas</a><a href="/carro" class="on">Carro</a></nav>
   <div class="mast"><h1>Carro</h1><p>Lista de alternativas, varias marcas. Filtra y enfócate en lo que te sirve.</p></div>
 
-  <div class="filtros" id="filtros"></div>
-  <div class="count" id="count"></div>
+  <div class="filtros">
+    <div class="toolbar2">
+      <input id="q" type="search" placeholder="Buscar marca o modelo…" aria-label="Buscar marca o modelo" autocomplete="off">
+      <select id="sort" aria-label="Ordenar resultados">
+        <option value="precio-asc">Precio: menor primero</option>
+        <option value="precio-desc">Precio: mayor primero</option>
+        <option value="km-asc">Menos kilometraje</option>
+        <option value="anio-desc">Más nuevo</option>
+        <option value="ncap-desc">Más seguro</option>
+      </select>
+      <button id="limpiar" type="button">Limpiar filtros</button>
+    </div>
+    <div id="chips"></div>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
   <div class="lista" id="lista"></div>
 
   <footer>Foto: referencia del modelo (no de la unidad exacta). NCAP: ★ = Latin/Euro NCAP verificado · s/d = sin dato verificado aún. Precios de oferta, no de cierre. · <b id="fecha"></b></footer>
@@ -104,36 +127,51 @@ const suvSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#9aa6ae" stroke-widt
 const autoSVG='<svg viewBox="0 0 120 60" fill="none" stroke="#9aa6ae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 42 L26 42 L40 25 Q44 21 52 21 L74 21 Q83 21 89 30 L112 42"/><path d="M4 42 H116"/><circle cx="36" cy="45" r="9"/><circle cx="90" cy="45" r="9"/></svg>';
 
 const F={precio:"Todos",tipo:"Todos",carr:"Todos",km:"Todos",ncap:"Todos",marca:"Todas"};
+let Q="",SORT="precio-asc";
 const MARCAS=["Todas",...[...new Set(DATA.map(v=>v.marca))].sort()];
 const GRUPOS=[
-  ["precio","Precio",["Todos","< $40M","≥ $40M"]],
+  ["precio","Precio",["Todos","< $40M","$40–60M","> $60M"]],
   ["tipo","Estado",["Todos","Nuevo","Usado"]],
   ["carr","Tipo",["Todos","SUV","Automóvil"]],
   ["km","Kilometraje",["Todos","≤ 60k","≤ 120k"]],
   ["ncap","Seguridad",["Todos","5★","≥ 4★"]],
   ["marca","Marca",MARCAS]
 ];
+const SORTERS={
+  "precio-asc":(a,b)=>a.precio-b.precio,
+  "precio-desc":(a,b)=>b.precio-a.precio,
+  "km-asc":(a,b)=>a.km-b.km,
+  "anio-desc":(a,b)=>b.anio-a.anio||a.precio-b.precio,
+  "ncap-desc":(a,b)=>(b.ncap??-1)-(a.ncap??-1)||a.precio-b.precio
+};
 function pasa(v){
   if(F.tipo!=="Todos"&&v.tipo!==F.tipo)return false;
   if(F.carr!=="Todos"&&v.carr!==F.carr)return false;
   if(F.marca!=="Todas"&&v.marca!==F.marca)return false;
   if(F.precio==="< $40M"&&!(v.precio<40000000))return false;
-  if(F.precio==="≥ $40M"&&!(v.precio>=40000000))return false;
+  if(F.precio==="$40–60M"&&!(v.precio>=40000000&&v.precio<60000000))return false;
+  if(F.precio==="> $60M"&&!(v.precio>=60000000))return false;
   if(F.km==="≤ 60k"&&!(v.km<=60000))return false;
   if(F.km==="≤ 120k"&&!(v.km<=120000))return false;
   if(F.ncap==="5★"&&!(v.ncap>=5))return false;
   if(F.ncap==="≥ 4★"&&!(v.ncap>=4))return false;
+  if(Q){const t=(v.marca+" "+v.modelo).toLowerCase();if(!t.includes(Q))return false;}
   return true;
 }
-function barra(){
-  document.getElementById("filtros").innerHTML=GRUPOS.map(([k,lab,ops])=>
-    `<div class="grp"><span class="lab">${lab}</span>${ops.map(o=>`<button class="chip ${F[k]===o?'on':''}" data-k="${k}" data-o="${o}">${o}</button>`).join("")}</div>`).join("");
+function chipsBar(){
+  document.getElementById("chips").innerHTML=GRUPOS.map(([k,lab,ops])=>
+    `<div class="grp"><span class="lab">${lab}</span>${ops.map(o=>`<button class="chip ${F[k]===o?'on':''}" aria-pressed="${F[k]===o}" data-k="${k}" data-o="${o}">${o}</button>`).join("")}</div>`).join("");
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{F[b.dataset.k]=b.dataset.o;render();});
 }
+function activos(){
+  const a=[]; for(const g of GRUPOS){const k=g[0],def=k==="marca"?"Todas":"Todos"; if(F[k]!==def)a.push(F[k]);}
+  if(Q)a.push('“'+Q+'”'); return a;
+}
 function render(){
-  barra();
-  const rows=DATA.filter(pasa).sort((a,b)=>a.precio-b.precio);
-  document.getElementById("count").textContent=`${rows.length} de ${DATA.length} vehículos`;
+  chipsBar();
+  const rows=DATA.filter(pasa).sort(SORTERS[SORT]);
+  const act=activos();
+  document.getElementById("count").innerHTML=`<b>${rows.length}</b> de ${DATA.length} vehículos`+(act.length?` · <span style="color:var(--oliva);font-weight:600">${act.join(" · ")}</span>`:"");
   document.getElementById("lista").innerHTML=rows.map(v=>{
     const cabe=v.tipo==="Nuevo"?v.precio<=80000000:(v.precio<=50000000&&v.km<=120000);
     return `<div class="veh">
@@ -148,10 +186,13 @@ function render(){
         <div class="precio">${mm(v.precio)}</div>
         ${cabe?'<div class="cabe">✓ cabe en presupuesto</div>':''}
       </div></div>`;
-  }).join("")||'<p style="color:var(--mut)">Nada con esos filtros. Quita alguno.</p>';
+  }).join("")||'<p style="color:var(--mut)">Nada con esos filtros. Toca “Limpiar filtros”.</p>';
 }
+document.getElementById("q").addEventListener("input",e=>{Q=e.target.value.trim().toLowerCase();render();});
+document.getElementById("sort").addEventListener("change",e=>{SORT=e.target.value;render();});
+document.getElementById("limpiar").addEventListener("click",()=>{Object.keys(F).forEach(k=>F[k]=(k==="marca"?"Todas":"Todos"));Q="";SORT="precio-asc";document.getElementById("q").value="";document.getElementById("sort").value="precio-asc";render();});
 render();
-document.getElementById("fecha").textContent="Actualizado 2026-12-25";
+document.getElementById("fecha").textContent="Actualizado 2026-12-26";
 </script>
 </body>
 </html>
