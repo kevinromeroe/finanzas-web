@@ -48,6 +48,9 @@
   .toolbar2 select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:500 14px Inter;background:var(--panel);color:var(--ink);cursor:pointer}
   .toolbar2 button{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mut);font:600 13px Inter;cursor:pointer}
   .toolbar2 button:hover{color:var(--rojo);border-color:var(--rojo)}
+  #toggleF{color:var(--ink);border-color:var(--oliva)}#toggleF:hover{color:var(--oliva);border-color:var(--oliva)}
+  #chips{display:none;max-height:44vh;overflow:auto;padding-top:4px}
+  .filtros.open #chips{display:block}
   .chip{transition:background .12s,border-color .12s,color .12s}
   .chip:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--oliva);outline-offset:2px}
   .veh{transition:transform .14s ease,box-shadow .14s ease}
@@ -60,7 +63,7 @@
   <nav class="top"><a href="/">Finanzas</a><a href="/carro" class="on">Carro</a></nav>
   <div class="mast"><h1>Carro</h1><p>Lista de alternativas, varias marcas. Filtra y enfócate en lo que te sirve.</p></div>
 
-  <div class="filtros">
+  <div class="filtros" id="bar">
     <div class="toolbar2">
       <input id="q" type="search" placeholder="Buscar marca o modelo…" aria-label="Buscar marca o modelo" autocomplete="off">
       <select id="sort" aria-label="Ordenar resultados">
@@ -70,7 +73,8 @@
         <option value="anio-desc">Más nuevo</option>
         <option value="ncap-desc">Más seguro</option>
       </select>
-      <button id="limpiar" type="button">Limpiar filtros</button>
+      <button id="toggleF" type="button" aria-expanded="false" aria-controls="chips">Filtros</button>
+      <button id="limpiar" type="button">Limpiar</button>
     </div>
     <div id="chips"></div>
   </div>
@@ -172,6 +176,7 @@ function render(){
   const rows=DATA.filter(pasa).sort(SORTERS[SORT]);
   const act=activos();
   document.getElementById("count").innerHTML=`<b>${rows.length}</b> de ${DATA.length} vehículos`+(act.length?` · <span style="color:var(--oliva);font-weight:600">${act.join(" · ")}</span>`:"");
+  document.getElementById("toggleF").textContent="Filtros"+(act.length?" ("+act.length+")":"");
   document.getElementById("lista").innerHTML=rows.map(v=>{
     const cabe=v.tipo==="Nuevo"?v.precio<=80000000:(v.precio<=50000000&&v.km<=120000);
     return `<div class="veh">
@@ -191,6 +196,7 @@ function render(){
 document.getElementById("q").addEventListener("input",e=>{Q=e.target.value.trim().toLowerCase();render();});
 document.getElementById("sort").addEventListener("change",e=>{SORT=e.target.value;render();});
 document.getElementById("limpiar").addEventListener("click",()=>{Object.keys(F).forEach(k=>F[k]=(k==="marca"?"Todas":"Todos"));Q="";SORT="precio-asc";document.getElementById("q").value="";document.getElementById("sort").value="precio-asc";render();});
+document.getElementById("toggleF").addEventListener("click",()=>{const b=document.getElementById("bar");const o=b.classList.toggle("open");document.getElementById("toggleF").setAttribute("aria-expanded",o);});
 render();
 document.getElementById("fecha").textContent="Actualizado 2026-12-26";
 </script>
